@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f4">
+    <meta name="description" content="Ejecuta cinco contratos inteligentes de demostración en una blockchain local con Hardhat.">
+    <title>Regla Clara · Contratos en acción</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Regla Clara, inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M7.5 12.5 10.4 15.4 16.8 8.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 2.8 20 6v5.3c0 4.7-3.3 8-8 9.9-4.7-1.9-8-5.2-8-9.9V6l8-3.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>regla<span class="brand-light">clara</span></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="network-indicator" id="network-state"><span class="live-dot"></span> Conectando a Hardhat…</span>
+        <label class="wallet-picker" for="wallet-select">Cuenta
+          <select id="wallet-select" disabled aria-label="Cuenta local activa">
+            <option>Conectando…</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div class="eyebrow"><span></span> CONTRATOS INTELIGENTES EN ACCIÓN</div>
+        <h1 id="page-title">De la regla<br><span>a la transacción.</span></h1>
+        <p class="intro-copy">
+          Ejecuta y verifica los cinco casos sobre una blockchain local real.
+          Las operaciones cambian el estado de contratos Solidity y quedan registradas en la cadena.
+        </p>
+        <div class="overview" aria-label="Resumen">
+          <div class="overview-item">
+            <span class="overview-number">05</span>
+            <span class="overview-label">contratos desplegados</span>
+          </div>
+          <span class="overview-divider" aria-hidden="true"></span>
+          <div class="overview-item">
+            <span class="overview-number">ETH</span>
+            <span class="overview-label">de prueba, sin fondos reales</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="dapp-section" aria-labelledby="dapp-heading">
+        <div class="dapp-heading">
+          <div>
+            <p class="section-kicker">RED LOCAL · CHAIN ID 31337</p>
+            <h2 id="dapp-heading">Prueba los contratos</h2>
+          </div>
+          <span class="local-badge"><span></span> Solo entorno local</span>
+        </div>
+        <div class="connection-message" id="connection-message" role="status" aria-live="polite">
+          Iniciando conexión con la cadena local…
+        </div>
+        <div class="contract-layout">
+          <nav class="contract-tabs" aria-label="Selecciona un contrato">
+            <button type="button" class="contract-tab is-active" data-contract="cold" disabled>Cadena de frío</button>
+            <button type="button" class="contract-tab" data-contract="honey" disabled>Miel</button>
+            <button type="button" class="contract-tab" data-contract="vote" disabled>Votación</button>
+            <button type="button" class="contract-tab" data-contract="agro" disabled>AgroPay</button>
+            <button type="button" class="contract-tab" data-contract="gov" disabled>GovTrust</button>
+          </nav>
+          <div class="contract-panel" id="contract-panel" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="cases-section" aria-labelledby="cases-heading">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">REGLAS Y ALCANCE</p>
+            <h2 id="cases-heading">Qué hace cada contrato</h2>
+          </div>
+          <label class="search" for="case-search">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="8.8" cy="8.8" r="5.8" stroke="currentColor" stroke-width="1.6"/>
+              <path d="m13.2 13.2 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <input id="case-search" type="search" placeholder="Buscar un caso..." autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+        </div>
+
+        <div class="table-shell">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" class="case-column">Caso</th>
+                <th scope="col">Actores</th>
+                <th scope="col">Dato externo y regla del ejercicio</th>
+                <th scope="col">Dentro y fuera de la cadena</th>
+                <th scope="col">Límite</th>
+              </tr>
+            </thead>
+            <tbody id="cases-list">
+              <tr class="case-row" data-search="cadena de frío laboratorio transportista hospital temperatura lote cuarentena vigilancia sanitaria">
+                <th scope="row" class="case-name">
+                  <span class="case-icon icon-blue" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5.64 6.5l12.72 11M5.64 17.5l12.72-11M4.6 9.2l2.8-1.6M16.6 16.4l2.8-1.6M4.6 14.8l2.8 1.6M16.6 7.6l2.8 1.6M9 4.7l1.6 2.8m2.8 9 1.6 2.8m0-14.6-1.6 2.8m-2.8 9L9 20.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                  </span>
+                  <span>Cadena de frío</span>
+                </th>
+                <td data-label="Actores">Laboratorio, transportista y hospital.</td>
+                <td data-label="Dato externo y regla del ejercicio">Temperatura del lote. Fuera de <strong>2 a 8 °C</strong>, el lote entra en cuarentena y no sale.</td>
+                <td data-label="Dentro y fuera de la cadena"><strong>Dentro:</strong> estado del lote y lecturas firmadas en eventos. <strong>Fuera:</strong> alertas automáticas y verificación física de la sonda.</td>
+                <td data-label="Límite">No sustituye la vigilancia sanitaria ni prueba que la sonda estaba bien ubicada.</td>
+              </tr>
+              <tr class="case-row" data-search="miel cooperativa laboratorio comprador humedad hmf carbono calidad alimento">
+                <th scope="row" class="case-name">
+                  <span class="case-icon icon-amber" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.2c-2.3 3.4-6.2 7.4-6.2 11.4a6.2 6.2 0 0 0 12.4 0c0-4-3.9-8-6.2-11.4Z" stroke="currentColor" stroke-width="1.7"/><path d="M9.2 15.1c.3 1.2 1.2 2 2.4 2.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                  </span>
+                  <span>Miel</span>
+                </th>
+                <td data-label="Actores">Cooperativa, laboratorio y comprador.</td>
+                <td data-label="Dato externo y regla del ejercicio">Humedad hasta <strong>20 %</strong>, HMF hasta <strong>40 mg/kg</strong> y delta de carbono igual o menor que <strong>−24,5 ‰</strong>.</td>
+                <td data-label="Dentro y fuera de la cadena"><strong>Dentro:</strong> dictamen del ejercicio y valores de la muestra. <strong>Fuera:</strong> certificado formal e informe completo del laboratorio.</td>
+                <td data-label="Límite">Los umbrales del ejercicio no certifican la calidad de un alimento.</td>
+              </tr>
+              <tr class="case-row" data-search="votación organizador votantes observadores pertenencia identidad proceso censo datos personales elección">
+                <th scope="row" class="case-name">
+                  <span class="case-icon icon-violet" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18V6A1.5 1.5 0 0 1 5 4.5Z" stroke="currentColor" stroke-width="1.7"/><path d="m7.5 10 2.2 2.2 4.7-5M7.5 16h9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span>Votación</span>
+                </th>
+                <td data-label="Actores">Organizador, votantes y observadores.</td>
+                <td data-label="Dato externo y regla del ejercicio">El organizador fija una raíz Merkle del censo. Firma y nullifier por proceso impiden el doble voto.</td>
+                <td data-label="Dentro y fuera de la cadena"><strong>Dentro:</strong> raíz, nullifier usado y conteo público; el evento no incluye la dirección, aunque la transacción puede vincularse a una billetera. <strong>Fuera:</strong> censo e identidad civil.</td>
+                <td data-label="Límite">No oculta el voto ni impide la coerción; no basta para una elección pública.</td>
+              </tr>
+              <tr class="case-row" data-search="agropay comprador oráculo evaluador productor auditor temperatura acidez lote pago garantía autorización postgresql laboratorio">
+                <th scope="row" class="case-name">
+                  <span class="case-icon icon-green" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M4 19.5h16M6.5 16.5l4-4 3 2 5-6M15.5 8.5h3v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 4.5h13v15h-13z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span>AgroPay</span>
+                </th>
+                <td data-label="Actores">Comprador, oráculo evaluador, productor y auditor.</td>
+                <td data-label="Dato externo y regla del ejercicio">El oráculo registra el resultado externo y autoriza como máximo un pago por lote; el importe debe caber en la garantía disponible.</td>
+                <td data-label="Dentro y fuera de la cadena"><strong>Dentro:</strong> garantía compartida, pagos autorizados por lote, saldo del productor y retiros. <strong>Fuera:</strong> evaluación del oráculo e informes completos.</td>
+                <td data-label="Límite">La regla del ejercicio no reemplaza un laboratorio.</td>
+              </tr>
+              <tr class="case-row" data-search="govtrust entidad compradora contratista supervisor avance hito aprobación pago reembolso contrato legal informes">
+                <th scope="row" class="case-name">
+                  <span class="case-icon icon-teal" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M4 9.5h16M6 9.5v9m4-9v9m4-9v9m4-9v9M3.5 20.5h17M12 3l9 4H3l9-4Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span>GovTrust</span>
+                </th>
+                <td data-label="Actores">Entidad compradora, contratista y supervisor.</td>
+                <td data-label="Dato externo y regla del ejercicio">Avance de un hito. El supervisor aprueba; si vence el plazo sin aprobación, la entidad puede reembolsarse.</td>
+                <td data-label="Dentro y fuera de la cadena"><strong>Dentro:</strong> garantía, plazo, aprobación y pago o reembolso. <strong>Fuera:</strong> contrato legal, informes y soportes del hito.</td>
+                <td data-label="Límite">No reemplaza la evaluación contractual ni las reglas legales aplicables.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="empty-state" id="empty-state" hidden>No encontramos casos con esa búsqueda. Prueba con otro término.</p>
+        </div>
+        <p class="results-count" id="results-count" aria-live="polite">Mostrando 5 de 5 casos</p>
+      </section>
+
+      <aside class="note">
+        <span class="note-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17Z" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5m0-8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <p><strong>Esta es una demostración educativa en una blockchain local.</strong> No conectes estos contratos a fondos reales: los datos de sensores y los dictámenes enviados por el oráculo no se verifican fuera de la cadena.</p>
+      </aside>
+    </main>
+
+    <footer>
+      <span>reglaclara</span>
+      <span>Transacciones locales de demostración; no usar con fondos reales.</span>
+    </footer>
+  </body>
+</html>

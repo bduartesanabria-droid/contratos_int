@@ -1,0 +1,24 @@
+{
+  "name": "regla-clara-dapp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Demo local de cinco casos de contratos inteligentes en Solidity",
+  "scripts": {
+    "chain": "hardhat node --hostname 127.0.0.1",
+    "compile": "hardhat compile",
+    "deploy:local": "hardhat run scripts/deploy.cjs --network localhost",
+    "test": "hardhat test",
+    "build": "vite build",
+    "dev": "vite --host 127.0.0.1"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "^3.0.8",
+    "ethers": "^6.13.4",
+    "hardhat": "^2.22.17",
+    "solc": "0.8.28",
+    "vite": "^6.0.5"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
